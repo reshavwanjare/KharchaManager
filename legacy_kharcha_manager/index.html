@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kharcha Manager — Every Rupee Has a Story</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+  <!-- Luxury Editorial & Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Chart.js for refined editorial visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+  <!-- Three.js for the 3D Authentication Vault sculptural scene -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Modular 3D Auth Scene & Core Application Script -->
+  <script src="auth-scene.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Subtle Film / Paper Grain Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Cinematic Architectural Backdrop & Volumetric Lighting -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="spotlight-beam"></div>
+    <div class="ambient-orb orb-orange"></div>
+    <div class="ambient-orb orb-purple"></div>
+    <div class="ambient-orb orb-green"></div>
+    <div class="ambient-grid"></div>
+    <div class="horizon-hairline"></div>
+  </div>
+
+  <!-- Editorial Stamp Loading Curtain -->
+  <div id="loader" class="loader" role="status" aria-label="Loading Kharcha Manager">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <img src="assets/icons/logo.svg" alt="Kharcha Manager Logo" />
+      </div>
+      <div class="loader-eyebrow">ISSUE NO. 01 • ARCHIVE 2026</div>
+      <div class="loader-title">Kharcha <em>Manager</em></div>
+      <div class="loader-tagline">Every Rupee Has a Story.</div>
+      <div class="loader-progress"><span></span></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       LUXURY 3D AUTHENTICATION VAULT (Three.js + Editorial Auth Card)
+       ================================================================= -->
+  <section id="authVault" class="auth-vault" hidden aria-label="Kharcha Manager Vault Authentication">
+    <!-- Three.js Live 3D Financial Sculpture Canvas -->
+    <div class="auth-three-layer" id="authThreeCanvas" aria-hidden="true">
+      <!-- Graceful CSS 3D fallback if WebGL / CDN unavailable -->
+      <div class="auth-fallback-sculpture">
+        <div class="fallback-coin">₹</div>
+        <div class="fallback-ring"></div>
+      </div>
+    </div>
+    <div class="auth-vignette" aria-hidden="true"></div>
+    <button type="button" class="auth-close-btn" id="authCloseBtn" aria-label="Close vault and continue">✕</button>
+
+    <div class="auth-layout">
+      <!-- Left Editorial Copy over 3D Scene -->
+      <div class="auth-hero-copy">
+        <div class="editorial-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Private Digital Financial Vault</span>
+        </div>
+        <h1 class="auth-headline">
+          Step inside<br />
+          your <em>ledger.</em>
+        </h1>
+        <p class="auth-desc">
+          A tactile digital financial journal built for intentional living. Every rupee tracked, framed, and preserved privately on your device.
+        </p>
+        <div class="auth-meta-strip">
+          <span><strong>100%</strong> Local Privacy</span>
+          <span class="meta-sep">•</span>
+          <span><strong>3D</strong> Interactive Folio</span>
+          <span class="meta-sep">•</span>
+          <span><strong>Zero</strong> Cloud Leaks</span>
+        </div>
+      </div>
+
+      <!-- Right Sophisticated Glass & Obsidian Auth Card -->
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <img src="assets/icons/logo.svg" alt="" class="auth-card-logo" />
+          <div>
+            <div class="auth-card-kicker">Vault Access</div>
+            <h2 class="auth-card-title" id="authCardTitle">Welcome <em>back</em></h2>
+          </div>
+        </div>
+
+        <!-- Animated Mode Switcher -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+          <div class="auth-tab-indicator" id="authTabIndicator"></div>
+          <button type="button" class="auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <label class="auth-field" id="authNameWrap" hidden>
+            <span>Full Name</span>
+            <input type="text" id="authName" placeholder="Your journal name" maxlength="40" autocomplete="name" />
+          </label>
+
+          <label class="auth-field">
+            <span>Email Address</span>
+            <input type="email" id="authEmail" placeholder="you@example.com" required autocomplete="email" />
+          </label>
+
+          <label class="auth-field">
+            <span>Vault Passcode</span>
+            <input type="password" id="authPassword" placeholder="Minimum 6 characters" required autocomplete="current-password" />
+          </label>
+
+          <p class="auth-error" id="authError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-accent auth-submit" data-magnetic id="authSubmitBtn">
+            Unlock Journal →
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>or explore right away</span></div>
+
+        <button type="button" class="btn btn-cream-outline auth-guest-btn" id="authGuestBtn">
+          Continue as Guest (Keep Existing Data)
+        </button>
+
+        <p class="auth-privacy-note">
+          Accounts and passcodes are hashed locally via SHA-256 and stored privately inside your browser's LocalStorage. No data ever leaves your device.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Editorial Header & Creative Floating Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Go to Home">
+        <img src="assets/icons/logo.svg" alt="" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">Kharcha<em>Manager</em></span>
+          <span class="brand-sub">Digital Financial Journal</span>
+        </span>
+      </button>
+
+      <!-- Desktop Creative Pill Dock Navigation -->
+      <nav class="nav-dock" aria-label="Primary Navigation">
+        <button type="button" class="nav-item active" data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="journal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zM9 7h7M9 11h5"/></svg>
+          <span>My Journal</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="transactions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 4l-3 3m3-3l3 3M17 20V4m0 16l-3-3m3 3l3-3"/></svg>
+          <span>Transactions</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="budget">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10H12V2zM14.5 2.3A10 10 0 0 1 21.7 9.5H14.5V2.3z"/></svg>
+          <span>Budget Planner</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="savings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0-3.3-3.1-6-7-6S5 6.7 5 10c0 2.6 1.9 4.8 4.6 5.6V19a1 1 0 0 0 1 1h2.8a1 1 0 0 0 1-1v-3.4C17.1 14.8 19 12.6 19 10zM12 8v4m-2-2h4"/></svg>
+          <span>Savings</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-vault" id="headerVaultBtn" title="Open 3D Login Vault">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span id="headerVaultLabel">Vault</span>
+        </button>
+        <button type="button" class="btn btn-accent btn-sm" id="headerAddBtn" data-magnetic>
+          <span class="btn-plus">+</span>
+          <span>New Entry</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-main" id="appMain">
+
+    <!-- =================================================================
+         VIEW 1: HOME (Cinematic Hero + Multi-Leaf 3D Book + Editorial Bento)
+         ================================================================= -->
+    <section class="page-view active" id="view-home" data-page="home">
+      <!-- CINEMATIC HERO SECTION -->
+      <div class="hero-section">
+        <div class="hero-stamp" data-parallax="0.06" aria-hidden="true">
+          <img src="assets/images/rupee-stamp.svg" alt="" />
+        </div>
+
+        <div class="hero-editorial-rule" aria-hidden="true">
+          <span>EDITION 01</span>
+          <span class="rule-line"></span>
+          <span>PERSONAL TREASURY &amp; LEDGER</span>
+          <span class="rule-line"></span>
+          <span>INR / ₹</span>
+        </div>
+
+        <div class="hero-intro" data-parallax="0.025">
+          <h1 class="hero-heading">
+            Every <span class="accent-italic">Rupee</span><br />
+            Has a Story.
+          </h1>
+          <p class="hero-copy">
+            An interactive 3D financial journal sculpted for clarity. Flip real ledger leaves, track daily rituals, and watch your spending narrative unfold on warm cream paper.
+          </p>
+        </div>
+
+        <!-- REBUILT MULTI-LEAF 3D BOOK STAGE -->
+        <div class="book-stage-wrapper">
+          <div class="book-status-bar" id="bookStatusBar">
+            <span class="book-hint" id="bookHint">Click the leather cover to open your folio</span>
+            <div class="book-controls" id="bookControls" hidden>
+              <button type="button" class="book-ctrl-btn" id="bookPrevBtn" aria-label="Previous spread">← Prev Leaf</button>
+              <span class="book-page-indicator" id="bookPageIndicator">01 / 05</span>
+              <button type="button" class="book-ctrl-btn" id="bookNextBtn" aria-label="Next spread">Next Leaf →</button>
+              <button type="button" class="book-ctrl-btn book-close-btn" id="bookCloseBtn" aria-label="Close book">✕ Close</button>
+            </div>
+          </div>
+
+          <div class="book-scene" id="bookScene">
+            <div class="book-pedestal-glow" aria-hidden="true"></div>
+            <div class="book-shadow" aria-hidden="true"></div>
+
+            <!-- The Physical Hardcover 3D Ledger -->
+            <div class="book-3d" id="book3d" data-state="closed" tabindex="0" role="region" aria-label="Interactive 3D Financial Journal">
+              <!-- Back Hardcover Board -->
+              <div class="book-back-cover">
+                <div class="back-brass-corners" aria-hidden="true"></div>
+              </div>
+
+              <!-- Spine with Raised Binding Ribs & Headbands -->
+              <div class="book-spine" aria-hidden="true">
+                <span class="spine-headband top"></span>
+                <span class="spine-rib"></span>
+                <span class="spine-rib"></span>
+                <span class="spine-text">KHARCHA MANAGER • MMXXVI</span>
+                <span class="spine-rib"></span>
+                <span class="spine-rib"></span>
+                <span class="spine-headband bottom"></span>
+              </div>
+
+              <!-- Layered Realistic Paper Block Edges -->
+              <div class="book-edges-top" aria-hidden="true"></div>
+              <div class="book-edges-right" aria-hidden="true"></div>
+              <div class="book-edges-bottom" aria-hidden="true"></div>
+
+              <!-- Weighted Silk Bookmark Ribbon -->
+              <div class="book-ribbon" aria-hidden="true"></div>
+
+              <!-- Chapter Index Bookmark Tabs (visible when opened) -->
+              <div class="book-tabs" role="tablist" aria-label="Journal Chapters">
+                <button type="button" class="book-tab active" data-book-page="0" title="Overview">01</button>
+                <button type="button" class="book-tab" data-book-page="1" title="Daily Expenses">02</button>
+                <button type="button" class="book-tab" data-book-page="2" title="Monthly Report">03</button>
+                <button type="button" class="book-tab" data-book-page="3" title="Savings Journal">04</button>
+                <button type="button" class="book-tab" data-book-page="4" title="Categories">05</button>
+              </div>
+
+              <!-- Fixed Final Back Right Inside Page (Endpaper behind leaf stack) -->
+              <div class="book-endpaper-right" id="bookEndpaperRight">
+                <div class="paper-sheet paper-right paper-endpaper">
+                  <div class="endpaper-center">
+                    <div class="endpaper-emblem">₹</div>
+                    <p class="endpaper-title">End of Folio</p>
+                    <small>Add more entries to keep writing your financial story.</small>
+                    <button type="button" class="btn btn-accent btn-sm" style="margin-top:12px;" id="endpaperAddBtn">+ Write New Entry</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5 REAL STACKED 3D LEAVES (Generated & populated dynamically by script.js!) -->
+              <div class="book-leaves-stack" id="bookLeavesStack"></div>
+
+              <!-- FRONT HARDCOVER (Rotates around spine to reveal inner cover left page!) -->
+              <div class="book-front-cover" id="bookFrontCover" role="button" tabindex="0" aria-label="Open Kharcha Manager Book">
+                <div class="cover-outer">
+                  <div class="cover-spine-groove" aria-hidden="true"></div>
+                  <div class="cover-corner tl" aria-hidden="true"></div>
+                  <div class="cover-corner tr" aria-hidden="true"></div>
+                  <div class="cover-corner bl" aria-hidden="true"></div>
+                  <div class="cover-corner br" aria-hidden="true"></div>
+                  <div class="cover-border">
+                    <div class="cover-top-meta">
+                      <span>FOLIO NO. 01</span>
+                      <span class="cover-year">MMXXVI</span>
+                    </div>
+                    <div class="cover-center">
+                      <div class="cover-emblem">
+                        <span>₹</span>
+                      </div>
+                      <h2 class="cover-title">KHARCHA<br /><em>Manager</em></h2>
+                      <div class="cover-rule" aria-hidden="true"></div>
+                      <p class="cover-tagline">Every Rupee Has a Story.</p>
+                    </div>
+                    <div class="cover-footer">
+                      <span class="cover-pill">OPEN FOLIO</span>
+                      <span class="cover-edition" id="coverOwnerStamp">PERSONAL EDITION</span>
+                    </div>
+                  </div>
+                  <div class="cover-sheen" aria-hidden="true"></div>
+                </div>
+
+                <!-- Inner Front Cover (Decorative Bookplate on Left Side when open) -->
+                <div class="cover-inner">
+                  <div class="bookplate-sheet">
+                    <div class="bookplate-frame">
+                      <span class="bookplate-kicker">EX LIBRIS</span>
+                      <div class="bookplate-symbol">₹</div>
+                      <h3 class="bookplate-owner" id="bookplateOwner">Explorer</h3>
+                      <p class="bookplate-sub">Personal Financial Ledger</p>
+                      <div class="bookplate-meta">
+                        <span>VOLUME I</span>
+                        <span>EST. 2026</span>
+                      </div>
+                      <button type="button" class="bookplate-jump-btn" id="bookplateNextBtn">Turn to Chapter II →</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Action Bar -->
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-accent" id="heroToggleBookBtn" data-magnetic>Open Financial Book</button>
+            <button type="button" class="btn btn-cream-outline" id="heroAddTxBtn" data-magnetic>+ Record Entry</button>
+            <button type="button" class="btn btn-ghost" id="loadSampleBtnHero">Try Sample Data</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State Helper Banner (auto-hides once user has transactions) -->
+      <div class="welcome-banner" id="emptyWelcomeBanner" data-reveal hidden>
+        <div class="welcome-banner-left">
+          <img src="assets/images/empty-journal.svg" alt="" class="welcome-art" />
+          <div>
+            <h3>Your financial journal is crisp and blank.</h3>
+            <p>Add your first income or expense to bring the book, charts, and smart insights to life—or explore with optional sample entries you can clear anytime.</p>
+          </div>
+        </div>
+        <div class="welcome-banner-actions">
+          <button type="button" class="btn btn-accent btn-sm" data-open-modal="txModal" data-magnetic>+ Add First Entry</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="loadSampleBtnBanner">Load Sample Journal</button>
+        </div>
+      </div>
+
+      <!-- EDITORIAL BENTO FINANCIAL SNAPSHOT (Replaces generic 4-box grid) -->
+      <div class="section-header" data-reveal>
+        <div>
+          <span class="section-kicker">01 — Live Ledger</span>
+          <h2 class="section-title">Financial <em>Snapshot</em></h2>
+        </div>
+        <div class="section-actions">
+          <span class="live-chip"><span class="pulse-dot"></span>Synced Locally</span>
+        </div>
+      </div>
+
+      <div class="editorial-kpi-bento" data-reveal>
+        <!-- Left Oversized Cream Balance Folio -->
+        <article class="folio-balance-card">
+          <div class="folio-top">
+            <span class="folio-eyebrow">Current Available Balance</span>
+            <span class="folio-seal">₹</span>
+          </div>
+          <div class="folio-balance-value" id="kpiBalance">₹0</div>
+          <div class="folio-balance-meta" id="kpiBalanceMeta">Income minus expenses</div>
+          <div class="folio-hairline"></div>
+          <div class="folio-rate-row">
+            <span>Savings Ratio</span>
+            <strong id="kpiSavingsRateBadge">0%</strong>
+          </div>
+          <div class="folio-rate-bar">
+            <span id="kpiSavingsRateBar" style="width:0%"></span>
+          </div>
+        </article>
+
+        <!-- Right Stacked Obsidian Metric Rail -->
+        <div class="folio-metric-rail">
+          <article class="rail-metric rail-income">
+            <div class="rail-metric-left">
+              <span class="rail-index">01</span>
+              <div>
+                <span class="kpi-label">Total Income</span>
+                <div class="kpi-foot" id="kpiIncomeMeta">0 income entries</div>
+              </div>
+            </div>
+            <div class="rail-metric-right">
+              <div class="kpi-value" id="kpiIncome">₹0</div>
+              <span class="kpi-icon-inline">↗</span>
+            </div>
+          </article>
+
+          <article class="rail-metric rail-expense">
+            <div class="rail-metric-left">
+              <span class="rail-index">02</span>
+              <div>
+                <span class="kpi-label">Total Expenses</span>
+                <div class="kpi-foot" id="kpiExpensesMeta">0 expense entries</div>
+              </div>
+            </div>
+            <div class="rail-metric-right">
+              <div class="kpi-value" id="kpiExpenses">₹0</div>
+              <span class="kpi-icon-inline">↘</span>
+            </div>
+          </article>
+
+          <article class="rail-metric rail-savings">
+            <div class="rail-metric-left">
+              <span class="rail-index">03</span>
+              <div>
+                <span class="kpi-label">Accumulated Savings</span>
+                <div class="kpi-foot" id="kpiSavingsMeta">Savings rate: 0%</div>
+              </div>
+            </div>
+            <div class="rail-metric-right">
+              <div class="kpi-value" id="kpiSavings">₹0</div>
+              <span class="kpi-icon-inline">★</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Refined Quick Add Strip -->
+      <div class="quick-add-card" data-reveal>
+        <div class="quick-add-head">
+          <span class="quick-badge">⚡ Quick Entry</span>
+          <span class="quick-hint">Record a rupee movement without leaving the front page.</span>
+        </div>
+        <form id="quickAddForm" class="quick-add-form" novalidate>
+          <input type="text" id="qaTitle" placeholder="e.g., Filter Coffee & Breakfast" required maxlength="60" />
+          <input type="number" id="qaAmount" placeholder="Amount (₹)" min="0.01" step="0.01" required />
+          <select id="qaType" aria-label="Transaction Type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="qaCategory" aria-label="Category"></select>
+          <button type="submit" class="btn btn-accent" data-magnetic>Add Entry</button>
+        </form>
+      </div>
+
+      <!-- Dashboard Split: Financial Activity Chart + Recent Transactions -->
+      <div class="dashboard-split" data-reveal>
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Activity Overview</span>
+              <h3 class="panel-title">Income vs. <em>Expenses</em></h3>
+            </div>
+            <button type="button" class="link-btn" data-nav="analytics">Full Analytics →</button>
+          </div>
+          <div class="chart-wrap chart-wrap-md">
+            <canvas id="homeActivityChart"></canvas>
+            <div class="chart-empty" id="homeChartEmpty" hidden>
+              Add transactions to visualize monthly income vs. expenses.
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-cream">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Latest Entries</span>
+              <h3 class="panel-title">Recent <em>Transactions</em></h3>
+            </div>
+            <button type="button" class="link-btn link-btn-dark" data-nav="transactions">View All →</button>
+          </div>
+          <div class="recent-list" id="homeRecentList"></div>
+        </article>
+      </div>
+
+      <!-- Smart Spending Insights + Weekly Recap -->
+      <div class="dashboard-split split-even" data-reveal>
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Smart Analysis</span>
+              <h3 class="panel-title">Spending <em>Insights</em></h3>
+            </div>
+            <span class="tag-pill tag-purple">Calculated Live</span>
+          </div>
+          <div class="insights-grid" id="homeInsightsGrid"></div>
+        </article>
+
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Last 7 Days</span>
+              <h3 class="panel-title">Weekly <em>Financial Recap</em></h3>
+            </div>
+            <span class="tag-pill tag-green" id="weeklyDateRange">This Week</span>
+          </div>
+          <div class="weekly-recap" id="homeWeeklyRecap"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 2: MY JOURNAL (Daily Notes, No-Spend, Personality, Calendar)
+         ================================================================= -->
+    <section class="page-view" id="view-journal" data-page="journal">
+      <div class="view-hero">
+        <div>
+          <span class="section-kicker">02 — Reflections &amp; Rituals</span>
+          <h1 class="view-title">My Money <em>Journal</em></h1>
+          <p class="view-subtitle">Write daily notes behind your spending, track a no-spend challenge, browse your financial calendar, and discover your fun spending personality.</p>
+        </div>
+        <button type="button" class="btn btn-accent" id="newJournalEntryBtn" data-magnetic>+ Write Today's Note</button>
+      </div>
+
+      <div class="dashboard-split split-even">
+        <article class="panel panel-personality" id="personalityCard"></article>
+        <article class="panel panel-dark" id="noSpendCard"></article>
+      </div>
+
+      <div class="dashboard-split">
+        <article class="panel panel-cream">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Interactive Ledger</span>
+              <h3 class="panel-title">Financial Calendar</h3>
+            </div>
+            <div class="cal-nav">
+              <button type="button" class="icon-btn-dark" id="calPrevBtn" aria-label="Previous Month">←</button>
+              <span class="cal-month-label" id="calMonthLabel">Month Year</span>
+              <button type="button" class="icon-btn-dark" id="calNextBtn" aria-label="Next Month">→</button>
+            </div>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-day-detail" id="calendarDayDetail">
+            <p class="muted-dark">Click any highlighted date to inspect its transactions.</p>
+          </div>
+        </article>
+
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Personal Notes</span>
+              <h3 class="panel-title">Daily Money Diary</h3>
+            </div>
+            <span class="tag-pill tag-orange" id="journalCountTag">0 Entries</span>
+          </div>
+          <div class="journal-list" id="journalEntriesList"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 3: TRANSACTIONS (Full Ledger History, Search, Filter, Sort)
+         ================================================================= -->
+    <section class="page-view" id="view-transactions" data-page="transactions">
+      <div class="view-hero">
+        <div>
+          <span class="section-kicker">03 — Complete Ledger</span>
+          <h1 class="view-title">Transaction <em>History</em></h1>
+          <p class="view-subtitle">Search, filter, sort, edit, or export every rupee recorded inside your journal.</p>
+        </div>
+        <div class="view-hero-actions">
+          <button type="button" class="btn btn-secondary" id="exportCsvBtn">↓ Export CSV</button>
+          <button type="button" class="btn btn-accent" data-open-modal="txModal" data-magnetic>+ Add Transaction</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="txSearchInput" placeholder="Search title, note, payment method..." />
+        </div>
+        <select id="txFilterType" aria-label="Filter by type">
+          <option value="all">All Types</option>
+          <option value="expense">Expenses Only</option>
+          <option value="income">Income Only</option>
+        </select>
+        <select id="txFilterCategory" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+        <input type="date" id="txFilterFrom" aria-label="From date" title="From date" />
+        <input type="date" id="txFilterTo" aria-label="To date" title="To date" />
+        <select id="txSortBy" aria-label="Sort transactions">
+          <option value="date-desc">Newest First</option>
+          <option value="date-asc">Oldest First</option>
+          <option value="amount-desc">Highest Amount</option>
+          <option value="amount-asc">Lowest Amount</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="txClearFiltersBtn">Reset</button>
+      </div>
+
+      <div class="tx-summary-strip" id="txSummaryStrip"></div>
+      <div class="ledger-container" id="transactionsLedgerList"></div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 4: BUDGET PLANNER
+         ================================================================= -->
+    <section class="page-view" id="view-budget" data-page="budget">
+      <div class="view-hero">
+        <div>
+          <span class="section-kicker">04 — Guardrails &amp; Limits</span>
+          <h1 class="view-title">Budget <em>Planner</em></h1>
+          <p class="view-subtitle">Set a monthly ceiling and category budgets. Animated bars warn you before spending crosses the line.</p>
+        </div>
+        <div class="month-picker-wrap">
+          <label for="budgetMonthInput">Viewing Month</label>
+          <input type="month" id="budgetMonthInput" />
+        </div>
+      </div>
+
+      <article class="panel panel-cream budget-master-card" id="monthlyBudgetCard"></article>
+
+      <article class="panel panel-dark">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Category Limits</span>
+            <h3 class="panel-title">Set or Update Category Budget</h3>
+          </div>
+        </div>
+        <form id="categoryBudgetForm" class="inline-budget-form" novalidate>
+          <select id="cbCategory" aria-label="Budget category"></select>
+          <input type="number" id="cbLimit" placeholder="Monthly limit in ₹" min="1" step="1" required />
+          <button type="submit" class="btn btn-accent" data-magnetic>Save Limit</button>
+        </form>
+      </article>
+
+      <div class="budget-grid" id="categoryBudgetsGrid"></div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 5: ANALYTICS & REPORTS (5 Live Chart.js Visualizations)
+         ================================================================= -->
+    <section class="page-view" id="view-analytics" data-page="analytics">
+      <div class="view-hero">
+        <div>
+          <span class="section-kicker">05 — Deep Visuals</span>
+          <h1 class="view-title">Analytics &amp; <em>Reports</em></h1>
+          <p class="view-subtitle">Every chart is computed live from your stored entries and refreshes the instant you log a rupee.</p>
+        </div>
+        <div class="range-pills" role="group" aria-label="Date Range Filter">
+          <button type="button" class="range-pill" data-range="1">1M</button>
+          <button type="button" class="range-pill" data-range="3">3M</button>
+          <button type="button" class="range-pill active" data-range="6">6M</button>
+          <button type="button" class="range-pill" data-range="12">1Y</button>
+          <button type="button" class="range-pill" data-range="all">All</button>
+        </div>
+      </div>
+
+      <div class="analytics-insights-strip" id="analyticsInsightsStrip"></div>
+
+      <div class="analytics-grid">
+        <article class="panel panel-dark span-2">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Comparison</span>
+              <h3 class="panel-title">Income vs. Expense Trend</h3>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-lg">
+            <canvas id="analyticsCompareChart"></canvas>
+            <div class="chart-empty" id="emptyCompareChart" hidden>No transactions in this range yet.</div>
+          </div>
+        </article>
+
+        <article class="panel panel-cream">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Breakdown</span>
+              <h3 class="panel-title">Category-Wise Spending</h3>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-md">
+            <canvas id="analyticsCategoryChart"></canvas>
+            <div class="chart-empty chart-empty-dark" id="emptyCategoryChart" hidden>No expenses recorded yet.</div>
+          </div>
+        </article>
+
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Momentum</span>
+              <h3 class="panel-title">Savings Growth Curve</h3>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-md">
+            <canvas id="analyticsSavingsChart"></canvas>
+            <div class="chart-empty" id="emptySavingsChart" hidden>Add income and expenses to see savings growth.</div>
+          </div>
+        </article>
+
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Inflow</span>
+              <h3 class="panel-title">Monthly Income</h3>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-md">
+            <canvas id="analyticsIncomeChart"></canvas>
+            <div class="chart-empty" id="emptyIncomeChart" hidden>No income entries yet.</div>
+          </div>
+        </article>
+
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Outflow</span>
+              <h3 class="panel-title">Monthly Expenses</h3>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-md">
+            <canvas id="analyticsExpenseChart"></canvas>
+            <div class="chart-empty" id="emptyExpenseChart" hidden>No expense entries yet.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 6: SAVINGS GOALS
+         ================================================================= -->
+    <section class="page-view" id="view-savings" data-page="savings">
+      <div class="view-hero">
+        <div>
+          <span class="section-kicker">06 — Future Chapters</span>
+          <h1 class="view-title">Savings <em>Goals</em></h1>
+          <p class="view-subtitle">Turn wishes into tracked milestones. Watch circular ink gauges fill up with every contribution.</p>
+        </div>
+        <button type="button" class="btn btn-accent" id="newGoalBtn" data-magnetic>+ Create Savings Goal</button>
+      </div>
+
+      <div class="savings-summary-row" id="savingsSummaryRow"></div>
+      <div class="goals-grid" id="savingsGoalsGrid"></div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 7: SETTINGS & DATA MANAGEMENT
+         ================================================================= -->
+    <section class="page-view" id="view-settings" data-page="settings">
+      <div class="view-hero">
+        <div>
+          <span class="section-kicker">07 — Preferences &amp; Vault</span>
+          <h1 class="view-title">Journal <em>Settings</em></h1>
+          <p class="view-subtitle">Customize your journal cover, manage LocalStorage backups, lock your 3D vault, or test with sample data anytime.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <article class="panel panel-cream">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">Personalization</span>
+              <h3 class="panel-title">Profile &amp; Preferences</h3>
+            </div>
+          </div>
+          <form id="settingsForm" class="settings-form">
+            <label class="field">
+              <span>Journal Owner Name</span>
+              <input type="text" id="settingUserName" maxlength="40" placeholder="Your name" />
+            </label>
+            <label class="field">
+              <span>Currency Symbol</span>
+              <select id="settingCurrency">
+                <option value="INR">₹ — Indian Rupee (INR)</option>
+                <option value="USD">$ — US Dollar (USD)</option>
+                <option value="EUR">€ — Euro (EUR)</option>
+                <option value="GBP">£ — British Pound (GBP)</option>
+              </select>
+            </label>
+            <label class="toggle-field">
+              <div>
+                <strong>Reduce Decorative Motion</strong>
+                <small>Turns off parallax, magnetic buttons, and book tilt for calmer browsing.</small>
+              </div>
+              <input type="checkbox" id="settingReducedMotion" />
+            </label>
+            <button type="submit" class="btn btn-accent" data-magnetic>Save Preferences</button>
+          </form>
+        </article>
+
+        <article class="panel panel-dark">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">LocalStorage Vault</span>
+              <h3 class="panel-title">Backup, Vault &amp; Sample Data</h3>
+            </div>
+          </div>
+          <div class="settings-actions">
+            <div class="setting-action-item">
+              <div>
+                <strong>Open 3D Login / Vault Screen</strong>
+                <p>Experience the Three.js vault portal, create a local passcode account, or lock your session.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="settingsOpenVaultBtn">Open Vault</button>
+            </div>
+
+            <div class="setting-action-item">
+              <div>
+                <strong>Load Sample Financial Journal</strong>
+                <p>Adds realistic sample transactions, budgets, goals, and diary notes so you can explore every chart immediately.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="settingsLoadSampleBtn">Load Sample</button>
+            </div>
+
+            <div class="setting-action-item">
+              <div>
+                <strong>Export JSON Backup</strong>
+                <p>Download all your transactions, budgets, goals, and journal entries as a single file.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="settingsExportJsonBtn">Download JSON</button>
+            </div>
+
+            <div class="setting-action-item">
+              <div>
+                <strong>Import JSON Backup</strong>
+                <p>Restore a previously exported Kharcha Manager backup file.</p>
+              </div>
+              <label class="btn btn-secondary btn-sm file-btn">
+                Choose File
+                <input type="file" id="settingsImportJsonInput" accept=".json" hidden />
+              </label>
+            </div>
+
+            <div class="setting-action-item danger-item">
+              <div>
+                <strong>Reset Entire Journal</strong>
+                <p>Permanently deletes all data from LocalStorage and restores a blank journal.</p>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" id="settingsResetBtn">Clear All Data</button>
+            </div>
+          </div>
+
+          <div class="storage-meta" id="storageMeta"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Quick-Add Stamp Button -->
+  <button type="button" class="fab-add" id="fabAddBtn" data-magnetic aria-label="Add new transaction" title="Add Transaction (N)">
+    <span>+</span>
+  </button>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="journal">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Journal</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="transactions">
+      <svg viewBox="0 0 24 24"><path d="M7 4v16M7 4l-3 3m3-3l3 3M17 20V4m0 16l-3-3m3 3l3-3"/></svg>
+      <span>Ledger</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="budget">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+      <span>Budget</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="analytics">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+      <span>Charts</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="savings">
+      <svg viewBox="0 0 24 24"><path d="M19 10c0-3.3-3.1-6-7-6S5 6.7 5 10c0 2.6 1.9 4.8 4.6 5.6V19a1 1 0 0 0 1 1h2.8a1 1 0 0 0 1-1v-3.4C17.1 14.8 19 12.6 19 10z"/></svg>
+      <span>Goals</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-nav="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Kharcha <em>Manager</em></strong> — Every Rupee Has a Story.
+      </div>
+      <div class="footer-note">
+        100% browser-based • Stored privately in your device's LocalStorage • HTML5, CSS3, JS, Chart.js &amp; Three.js
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODAL 1: ADD / EDIT TRANSACTION
+       ================================================================= -->
+  <div class="modal-backdrop" id="txModal" hidden role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-card modal-journal">
+      <button type="button" class="modal-close" data-close-modal="txModal" aria-label="Close modal">✕</button>
+      <div class="modal-kicker">Ledger Entry</div>
+      <h2 class="modal-title" id="txModalTitle">Record a <em>Transaction</em></h2>
+
+      <form id="txForm" novalidate>
+        <input type="hidden" id="txId" />
+        <div class="type-toggle" role="radiogroup" aria-label="Transaction Type">
+          <button type="button" class="type-btn active expense" data-type="expense">↘ Expense</button>
+          <button type="button" class="type-btn income" data-type="income">↗ Income</button>
+        </div>
+        <input type="hidden" id="txType" value="expense" />
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span>Transaction Title *</span>
+            <input type="text" id="txTitle" placeholder="e.g., Metro Pass, Freelance Design, Dinner" maxlength="80" required />
+          </label>
+          <label class="field">
+            <span>Amount (<span class="currency-symbol">₹</span>) *</span>
+            <input type="number" id="txAmount" placeholder="0.00" min="0.01" step="0.01" required />
+          </label>
+          <label class="field">
+            <span>Date *</span>
+            <input type="date" id="txDate" required />
+          </label>
+          <label class="field">
+            <span>Category *</span>
+            <select id="txCategory" required></select>
+          </label>
+          <label class="field">
+            <span>Payment Method</span>
+            <select id="txPayment">
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Debit / Credit Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Wallet">Digital Wallet</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span>Description / Story (optional)</span>
+            <textarea id="txDescription" rows="2" maxlength="240" placeholder="Add a short memory or note about this transaction..."></textarea>
+          </label>
+        </div>
+
+        <p class="form-error" id="txFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost-dark" data-close-modal="txModal">Cancel</button>
+          <button type="submit" class="btn btn-accent" id="txSubmitBtn">Save to Ledger</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SAVINGS GOAL -->
+  <div class="modal-backdrop" id="goalModal" hidden role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <div class="modal-card modal-journal">
+      <button type="button" class="modal-close" data-close-modal="goalModal" aria-label="Close modal">✕</button>
+      <div class="modal-kicker">Savings Chapter</div>
+      <h2 class="modal-title" id="goalModalTitle">Create a <em>Savings Goal</em></h2>
+      <form id="goalForm" novalidate>
+        <input type="hidden" id="goalId" />
+        <div class="form-grid">
+          <label class="field span-2">
+            <span>Goal Name *</span>
+            <input type="text" id="goalName" placeholder="e.g., Buy a Laptop, Goa Trip, Emergency Fund" maxlength="60" required />
+          </label>
+          <label class="field">
+            <span>Target Amount (<span class="currency-symbol">₹</span>) *</span>
+            <input type="number" id="goalTarget" placeholder="60000" min="1" step="1" required />
+          </label>
+          <label class="field">
+            <span>Already Saved (<span class="currency-symbol">₹</span>)</span>
+            <input type="number" id="goalSaved" placeholder="0" min="0" step="1" value="0" />
+          </label>
+          <label class="field span-2">
+            <span>Target Date (optional)</span>
+            <input type="date" id="goalDeadline" />
+          </label>
+          <label class="field span-2">
+            <span>Motivation Note (optional)</span>
+            <input type="text" id="goalNote" maxlength="120" placeholder="Why does this goal matter to you?" />
+          </label>
+        </div>
+        <p class="form-error" id="goalFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost-dark" data-close-modal="goalModal">Cancel</button>
+          <button type="submit" class="btn btn-accent">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONTRIBUTION -->
+  <div class="modal-backdrop" id="contribModal" hidden role="dialog" aria-modal="true" aria-labelledby="contribModalTitle">
+    <div class="modal-card modal-journal modal-sm">
+      <button type="button" class="modal-close" data-close-modal="contribModal" aria-label="Close modal">✕</button>
+      <div class="modal-kicker">Update Progress</div>
+      <h2 class="modal-title" id="contribModalTitle">Update <em>Contribution</em></h2>
+      <p class="modal-sub" id="contribGoalLabel"></p>
+      <form id="contribForm" novalidate>
+        <input type="hidden" id="contribGoalId" />
+        <label class="field">
+          <span>Amount (<span class="currency-symbol">₹</span>) *</span>
+          <input type="number" id="contribAmount" placeholder="1000" min="1" step="1" required />
+        </label>
+        <p class="form-error" id="contribFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="contribWithdrawBtn">− Withdraw</button>
+          <button type="submit" class="btn btn-accent btn-sm">+ Add Savings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: DAILY JOURNAL ENTRY -->
+  <div class="modal-backdrop" id="journalModal" hidden role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
+    <div class="modal-card modal-journal">
+      <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="Close modal">✕</button>
+      <div class="modal-kicker">Daily Money Diary</div>
+      <h2 class="modal-title" id="journalModalTitle">Write a <em>Reflection</em></h2>
+      <form id="journalForm" novalidate>
+        <input type="hidden" id="journalId" />
+        <div class="form-grid">
+          <label class="field">
+            <span>Date *</span>
+            <input type="date" id="journalDate" required />
+          </label>
+          <label class="field">
+            <span>Money Mood</span>
+            <select id="journalMood">
+              <option value="😊 Proud">😊 Proud</option>
+              <option value="😌 Calm">😌 Calm</option>
+              <option value="🤔 Thoughtful">🤔 Thoughtful</option>
+              <option value="😅 Oops">😅 Oops</option>
+              <option value="🎯 Focused">🎯 Focused</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span>Your Note *</span>
+            <textarea id="journalText" rows="4" maxlength="500" placeholder="Today I spent ₹120 on lunch and skipped ordering coffee outside..." required></textarea>
+          </label>
+        </div>
+        <p class="form-error" id="journalFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost-dark" data-close-modal="journalModal">Cancel</button>
+          <button type="submit" class="btn btn-accent">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CONFIRM DIALOG -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-journal modal-sm">
+      <div class="modal-kicker">Please Confirm</div>
+      <h2 class="modal-title" id="confirmTitle">Are you <em>sure?</em></h2>
+      <p class="modal-sub" id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost-dark" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

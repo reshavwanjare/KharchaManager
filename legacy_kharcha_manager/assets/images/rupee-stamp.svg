@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <path id="stampCircle" d="M 90,90 m -64,0 a 64,64 0 1,1 128,0 a 64,64 0 1,1 -128,0"/>
+  </defs>
+  <circle cx="90" cy="90" r="80" stroke="#FF7135" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.82"/>
+  <circle cx="90" cy="90" r="50" stroke="#F5EEDC" stroke-width="1.3" opacity="0.34"/>
+  <text fill="#FF7135" font-size="9.4" font-family="Georgia, serif" letter-spacing="1.75" font-weight="600">
+    <textPath href="#stampCircle" startOffset="0%" textLength="394" lengthAdjust="spacing">EVERY RUPEE HAS A STORY • KHARCHA MANAGER • </textPath>
+  </text>
+  <text x="90" y="102" text-anchor="middle" fill="#F5EEDC" font-size="40" font-family="Georgia, serif" font-weight="700">₹</text>
+</svg>
